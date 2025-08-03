@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XSS Test Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>XSS Vulnerability Test</h1>
+    <form method="GET" action="xss.html">
+        <label for="input">Enter something:</label><br>
+        <input type="text" id="input" name="input">
+        <button type="submit">Submit</button>
+    </form>
+    <div id="output">
+        <script>
+            // This script is intentionally vulnerable for testing XSS
+            const params = new URLSearchParams(window.location.search);
+            const input = params.get('input');
+            if(input) {
+                document.write("<p>You entered: " + input + "</p>");
+            }
+        </script>
+    </div>
+</body>
+</html>
